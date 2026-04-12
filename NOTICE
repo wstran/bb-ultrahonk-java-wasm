@@ -1,0 +1,45 @@
+bb-ultrahonk-java-wasm
+Copyright 2026 Wilson Tran
+
+Licensed under the Apache License, Version 2.0.
+See LICENSE for the full license text.
+
+This product bundles and depends on the following third-party software:
+
+────────────────────────────────────────────────────────────────────────────
+Barretenberg
+────────────────────────────────────────────────────────────────────────────
+The bundled `barretenberg.wasm` binary is built from the Aztec
+Barretenberg cryptography library.
+
+  Source:    https://github.com/AztecProtocol/aztec-packages
+  Version:   4.2.0-aztecnr-rc.2
+  License:   Apache License 2.0
+  Copyright: Aztec Labs and other contributors
+
+────────────────────────────────────────────────────────────────────────────
+Chicory
+────────────────────────────────────────────────────────────────────────────
+Pure-Java WebAssembly runtime used to execute the bundled WASM module.
+
+  Source:  https://github.com/dylibso/chicory
+  License: Apache License 2.0
+  Copyright: Dylibso, Inc. and Chicory contributors
+
+────────────────────────────────────────────────────────────────────────────
+MessagePack for Java
+────────────────────────────────────────────────────────────────────────────
+Used to serialize the bbapi RPC protocol.
+
+  Source:  https://github.com/msgpack/msgpack-java
+  License: Apache License 2.0
+  Copyright: Sadayuki Furuhashi and MessagePack contributors
+
+────────────────────────────────────────────────────────────────────────────
+Gson
+────────────────────────────────────────────────────────────────────────────
+Used to parse compiled Noir circuit JSON.
+
+  Source:  https://github.com/google/gson
+  License: Apache License 2.0
+  Copyright: Google Inc.

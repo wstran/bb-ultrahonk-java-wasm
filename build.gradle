@@ -1,0 +1,64 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'bb.ultrahonk'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+
+    withSourcesJar()
+    withJavadocJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    api 'com.dylibso.chicory:runtime:1.7.5'
+
+    implementation 'com.dylibso.chicory:wasm:1.7.5'
+    implementation 'com.dylibso.chicory:compiler:1.7.5'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'org.msgpack:msgpack-core:0.9.8'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ['-Xlint:deprecation']
+}
+
+javadoc {
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+
+    jvmArgs '-Xmx6g'
+
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = true
+    }
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+
+            pom {
+                name = 'bb-ultrahonk-java-wasm'
+                description = 'Java SDK for Barretenberg UltraHonk proving/verification via WASM (BN254, KZG)'
+            }
+        }
+    }
+}
