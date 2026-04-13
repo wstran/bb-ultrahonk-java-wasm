@@ -42,7 +42,7 @@ javadoc {
 tasks.named('test') {
     useJUnitPlatform()
 
-    jvmArgs '-Xmx6g'
+    jvmArgs '-Xmx16g'
 
     testLogging {
         events 'passed', 'failed', 'skipped'
